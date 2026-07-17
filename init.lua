@@ -316,8 +316,10 @@ function deserializeSpriteFromWGF(headerTable, strbuf)
 		for layerIndex = #sprite.layers, 1, -1 do
 			local layer = sprite.layers[layerIndex]
 			local celIndex = layer.celIndices[i]
-			local cel = cels[celIndex]
-			alphaBlend(frameData, cel, 0, 0, 0, 0, width, height)
+			if celIndex ~= 0 then
+				local cel = cels[celIndex]
+				alphaBlend(frameData, cel, 0, 0, 0, 0, width, height)
+			end
 		end
 
 		images[i] = love.graphics.newImage(frameData)
